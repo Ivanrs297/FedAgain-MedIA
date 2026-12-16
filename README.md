@@ -2,8 +2,8 @@
 
 Code, run logs and analysis scripts for the manuscript
 
-> *FedAgain: Trust-Aware Federated Learning for Multi-Center Distribution Shift
-> and Image Corruption in Endoscopic Kidney Stone Recognition*
+> *FedAgain: Trust-Aware Federated Learning Robust to Corrupted Clients in
+> Endoscopic Kidney Stone Recognition*
 
 Every result of the manuscript and of its Supplementary Material comes from **one
 experiment set of 1,932 runs**: 1,914 runs of a frozen protocol, with an analysis

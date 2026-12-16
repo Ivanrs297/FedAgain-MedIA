@@ -20,7 +20,7 @@ repository-code: "https://github.com/Ivanrs297/FedAgain-MedIA"
 keywords: [federated learning, robust aggregation, medical imaging, kidney stone recognition]
 preferred-citation:
   type: article
-  title: "FedAgain: Trust-Aware Federated Learning for Multi-Center Distribution Shift and Image Corruption in Endoscopic Kidney Stone Recognition"
+  title: "FedAgain: Trust-Aware Federated Learning Robust to Corrupted Clients in Endoscopic Kidney Stone Recognition"
   authors:
     - family-names: Reyes-Amezcua
       given-names: Ivan
