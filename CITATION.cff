@@ -14,6 +14,8 @@ authors:
     given-names: Christian
   - family-names: Mendez-Vazquez
     given-names: Andres
+  - family-names: Leyva Fernandez
+    given-names: Roberto
   - family-names: Ochoa-Ruiz
     given-names: Gilberto
 repository-code: "https://github.com/Ivanrs297/FedAgain-MedIA"
@@ -32,6 +34,8 @@ preferred-citation:
       given-names: Christian
     - family-names: Mendez-Vazquez
       given-names: Andres
+    - family-names: Leyva Fernandez
+      given-names: Roberto
     - family-names: Ochoa-Ruiz
       given-names: Gilberto
   journal: "Under review"
