@@ -48,9 +48,9 @@ python tests/test_tracking.py     # resilient experiment tracker
 python tests/test_corruption.py   # image-corruption pipeline (regression test)
 ```
 
-A CUDA GPU is used automatically when present. Everything also runs on CPU,
-only slower. Each experiment is a short federated run (ResNet-18, 10 clients,
-10 rounds, a few minutes on one GPU).
+Tested with Python 3.13. A CUDA GPU is used automatically when present.
+Everything also runs on CPU, only slower. Each experiment is a short federated
+run (ResNet-18, 10 clients, 6 on Fed-ISIC2019, 10 rounds, a few minutes on one GPU).
 
 ---
 
@@ -123,6 +123,10 @@ FEDAGAIN_DATA_VERSION=v2 FEDAGAIN_CONFIG_OVERRIDES='{"STRATEGY": "FedAgain",
 
 The exact overrides of all 1,932 runs are in `results_v2/queue.json`.
 
+Strategy names (`STRATEGY`): `FedAgain`; the ten baselines `FedAvg`, `FedProx`,
+`FedMedian`, `Bulyan`, `FedBN`, `Scaffold`, `MOON`, `FedDyn`, `RFLPA` and `BOBA`;
+and the reference `FedAvgOracle` (`FedAvg` on the benign clients only).
+
 The tracker (`src/tracking.py`) derives a run key from the configuration and
 writes, incrementally:
 
@@ -173,7 +177,7 @@ slightly from the shipped ones; the conclusions should not.
 bash scripts/round2/run_analysis.sh
 ```
 
-The script runs two analyses:
+It takes well under a minute on a CPU and runs two analyses:
 
 1. **`analysis/analyze_final.py`, the pre-specified analysis.** It writes
    `results_v2/analysis/final/final.md`, which contains:
@@ -196,6 +200,7 @@ The script runs two analyses:
 
 | Manuscript | Output |
 |---|---|
+| Tables 1-5, Figs. 1-3 (method, datasets, corruption set) | descriptive, no results; the corruption functions of Table 5 are set in `src/dataset.py` |
 | Table 6 (image corruption) | `paper/tab_image.tex` |
 | Table 7 (summary of findings) | `paper/tab_summary.tex` |
 | Table 8 (server root set, BOBA's f) | `paper/tab_root.tex`, `paper/tab_bobaf.tex` |
@@ -211,10 +216,13 @@ The script runs two analyses:
 | Fig. S2 (trust-weight dynamics) | `paper/figures/trust_rounds_final.png` |
 | Tables S1-S5 (supplementary studies) | `paper/supp_{norm,eps,lambda,rounds,neff}.tex` |
 | Tables S7-S9 (per-subtype metrics) | `paper/supp_subtypes.tex` |
+| Table S6 (inventory of the runs) | `results_v2/queue.json` (blocks F1-F6, FSa-FSh) |
+| Table S10 (hyper-parameters) | `config.py` + the overrides in `results_v2/queue.json` |
 | H2, H3 and the numbers in the text | `final.md`, `paper/numbers.json` |
 
 The shipped outputs are exactly what these two commands produce from the
-shipped logs.
+shipped logs: after `bash scripts/round2/run_analysis.sh` in a fresh clone,
+`git status` shows no change.
 
 ---
 
