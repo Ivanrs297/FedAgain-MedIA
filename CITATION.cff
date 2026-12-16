@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use this code or these run logs, please cite the article below."
+title: "FedAgain: code, experiment logs and analysis scripts"
+type: software
+license: MIT
+authors:
+  - family-names: Reyes-Amezcua
+    given-names: Ivan
+  - family-names: Lopez-Tiro
+    given-names: Francisco
+  - family-names: Larose
+    given-names: Clément
+  - family-names: Daul
+    given-names: Christian
+  - family-names: Mendez-Vazquez
+    given-names: Andres
+  - family-names: Ochoa-Ruiz
+    given-names: Gilberto
+repository-code: "https://github.com/Ivanrs297/FedAgain-MedIA"
+keywords: [federated learning, robust aggregation, medical imaging, kidney stone recognition]
+preferred-citation:
+  type: article
+  title: "FedAgain: Trust-Aware Federated Learning for Multi-Center Distribution Shift and Image Corruption in Endoscopic Kidney Stone Recognition"
+  authors:
+    - family-names: Reyes-Amezcua
+      given-names: Ivan
+    - family-names: Lopez-Tiro
+      given-names: Francisco
+    - family-names: Larose
+      given-names: Clément
+    - family-names: Daul
+      given-names: Christian
+    - family-names: Mendez-Vazquez
+      given-names: Andres
+    - family-names: Ochoa-Ruiz
+      given-names: Gilberto
+  journal: "Under review"

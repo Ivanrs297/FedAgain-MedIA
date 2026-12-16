@@ -1,0 +1,262 @@
+{
+ "run_key": "Bulyan_KIDNEY_MULTISITE_natural_k10_r10_e1_cr0.6_sev3_pm-label_flip_vgrp_s43",
+ "status": "completed",
+ "host": "gpu-19",
+ "started_at": "2026-12-08 06:26:46",
+ "updated_at": "2026-12-08 06:40:31",
+ "config": {
+  "model": "RESNET18",
+  "strategy": "Bulyan",
+  "dataset": "KIDNEY_MULTISITE",
+  "data_distribution": "natural",
+  "num_clients": 10,
+  "num_rounds": 10,
+  "local_epochs": 1,
+  "batch_size": 32,
+  "learning_rate": 0.01,
+  "use_pretrained": true,
+  "corrupt_clients": true,
+  "corrupt_ratio": 0.6,
+  "corruption_severity": 3,
+  "poison_mode": "label_flip",
+  "trust_mode": "",
+  "trust_alpha": "",
+  "trust_beta": "",
+  "epsilon": "",
+  "norm_mode": "",
+  "norm_temperature": "",
+  "mix_lambda": "",
+  "local_bn": "",
+  "trust_ema": "",
+  "weight_cap": "",
+  "e_mode": "",
+  "d_mode": "",
+  "root_per_class": "",
+  "root_mode": "",
+  "root_site": "",
+  "boba_f": "",
+  "val_split": "group",
+  "seed": 43,
+  "data_version": "v2"
+ },
+ "rounds_completed": 10,
+ "rounds": [
+  {
+   "round": 1,
+   "timestamp": "2026-12-08 06:28:07",
+   "accuracy": 0.165812530996859,
+   "loss": 2.1376610824936315
+  },
+  {
+   "round": 2,
+   "timestamp": "2026-12-08 06:29:29",
+   "accuracy": 0.17854190775334766,
+   "loss": 2.125443086498662
+  },
+  {
+   "round": 3,
+   "timestamp": "2026-12-08 06:30:50",
+   "accuracy": 0.1539097371466358,
+   "loss": 2.12649293134087
+  },
+  {
+   "round": 4,
+   "timestamp": "2026-12-08 06:32:11",
+   "accuracy": 0.17159861134071747,
+   "loss": 2.1780601263046266
+  },
+  {
+   "round": 5,
+   "timestamp": "2026-12-08 06:33:33",
+   "accuracy": 0.29112249958670855,
+   "loss": 1.9947965352158799
+  },
+  {
+   "round": 6,
+   "timestamp": "2026-12-08 06:34:56",
+   "accuracy": 0.12299553645230617,
+   "loss": 2.197592596631301
+  },
+  {
+   "round": 7,
+   "timestamp": "2026-12-08 06:36:18",
+   "accuracy": 0.17804595800958836,
+   "loss": 2.1586202847330194
+  },
+  {
+   "round": 8,
+   "timestamp": "2026-12-08 06:37:40",
+   "accuracy": 0.21309307323524548,
+   "loss": 2.1285360737850794
+  },
+  {
+   "round": 9,
+   "timestamp": "2026-12-08 06:39:02",
+   "accuracy": 0.18333608860968756,
+   "loss": 2.0991320490837095
+  },
+  {
+   "round": 10,
+   "timestamp": "2026-12-08 06:40:25",
+   "accuracy": 0.17192924450322367,
+   "loss": 2.145606512144992
+  }
+ ],
+ "final_metrics": {
+  "accuracy": 0.17192924450322367,
+  "precision": 0.0643056513623655,
+  "recall": 0.11055053511409679,
+  "f1": 0.052566826614374534,
+  "balanced_accuracy": 0.11055053511409679,
+  "class_names": [
+   "HAP",
+   "IIIa",
+   "IIa",
+   "IVa",
+   "IVa2",
+   "IVc",
+   "IVd",
+   "Ia",
+   "Va"
+  ],
+  "per_class_sensitivity": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.08333333333333333,
+   0.048503611971104234,
+   0.8631178707224335,
+   0.0
+  ],
+  "per_class_specificity": [
+   1.0,
+   1.0,
+   1.0,
+   0.9985873212078403,
+   1.0,
+   0.8733346589779281,
+   0.9767716535433071,
+   0.1502901741044627,
+   1.0
+  ],
+  "per_class_support": [
+   200,
+   609,
+   552,
+   386,
+   424,
+   1020,
+   969,
+   1052,
+   837
+  ],
+  "confusion_matrix": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    0,
+    197,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    17,
+    9,
+    583,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    54,
+    109,
+    389,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    81,
+    0,
+    305,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    32,
+    0,
+    392,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    85,
+    0,
+    935,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    165,
+    47,
+    757,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    8,
+    0,
+    136,
+    0,
+    908,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    149,
+    0,
+    688,
+    0
+   ]
+  ],
+  "per_site_accuracy": {
+   "A": 0.17367168913560665,
+   "B": 0.17619252256123766,
+   "C": 0.16
+  }
+ }
+}

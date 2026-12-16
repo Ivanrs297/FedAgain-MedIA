@@ -1,0 +1,242 @@
+{
+ "run_key": "FedAgain_FED_ISIC2019_natural_k6_r10_e1_cr0.5_sev3_pm-label_flip_tm-combined_mult_mix0.5_ema0.5_vgrp_s43",
+ "status": "completed",
+ "host": "gpu-18",
+ "started_at": "2026-12-08 05:08:09",
+ "updated_at": "2026-12-08 05:16:59",
+ "config": {
+  "model": "RESNET18",
+  "strategy": "FedAgain",
+  "dataset": "FED_ISIC2019",
+  "data_distribution": "natural",
+  "num_clients": 6,
+  "num_rounds": 10,
+  "local_epochs": 1,
+  "batch_size": 32,
+  "learning_rate": 0.01,
+  "use_pretrained": true,
+  "corrupt_clients": true,
+  "corrupt_ratio": 0.5,
+  "corruption_severity": 3,
+  "poison_mode": "label_flip",
+  "trust_mode": "combined_mult",
+  "trust_alpha": 1.0,
+  "trust_beta": 1.0,
+  "epsilon": 1e-06,
+  "norm_mode": "sum_to_one",
+  "norm_temperature": 1.0,
+  "mix_lambda": 0.5,
+  "local_bn": false,
+  "trust_ema": 0.5,
+  "weight_cap": 0.0,
+  "e_mode": "loss",
+  "d_mode": "float",
+  "root_per_class": "",
+  "root_mode": "",
+  "root_site": "",
+  "boba_f": "",
+  "val_split": "group",
+  "seed": 43,
+  "data_version": "v2"
+ },
+ "rounds_completed": 10,
+ "rounds": [
+  {
+   "round": 1,
+   "timestamp": "2026-12-08 05:09:02",
+   "accuracy": 0.32989247311827957,
+   "loss": 1.763408749887388
+  },
+  {
+   "round": 2,
+   "timestamp": "2026-12-08 05:09:54",
+   "accuracy": 0.6,
+   "loss": 1.5469556230388275
+  },
+  {
+   "round": 3,
+   "timestamp": "2026-12-08 05:10:46",
+   "accuracy": 0.4675268817204301,
+   "loss": 1.511115403208014
+  },
+  {
+   "round": 4,
+   "timestamp": "2026-12-08 05:11:39",
+   "accuracy": 0.5133333333333333,
+   "loss": 1.3263160186271146
+  },
+  {
+   "round": 5,
+   "timestamp": "2026-12-08 05:12:31",
+   "accuracy": 0.6640860215053763,
+   "loss": 1.2559906742344165
+  },
+  {
+   "round": 6,
+   "timestamp": "2026-12-08 05:13:24",
+   "accuracy": 0.5565591397849462,
+   "loss": 1.3586853816084665
+  },
+  {
+   "round": 7,
+   "timestamp": "2026-12-08 05:14:17",
+   "accuracy": 0.6565591397849463,
+   "loss": 1.2415288392811605
+  },
+  {
+   "round": 8,
+   "timestamp": "2026-12-08 05:15:09",
+   "accuracy": 0.6255913978494624,
+   "loss": 1.3146429878391632
+  },
+  {
+   "round": 9,
+   "timestamp": "2026-12-08 05:16:02",
+   "accuracy": 0.6073118279569892,
+   "loss": 1.2672924350385797
+  },
+  {
+   "round": 10,
+   "timestamp": "2026-12-08 05:16:55",
+   "accuracy": 0.5286021505376344,
+   "loss": 1.4635551384050551
+  }
+ ],
+ "final_metrics": {
+  "accuracy": 0.5286021505376344,
+  "precision": 0.6656790512117893,
+  "recall": 0.4026607778360731,
+  "f1": 0.3724873897677862,
+  "balanced_accuracy": 0.4026607778360731,
+  "class_names": [
+   "MEL",
+   "NV",
+   "BCC",
+   "AK",
+   "BKL",
+   "DF",
+   "VASC",
+   "SCC"
+  ],
+  "per_class_sensitivity": [
+   0.6025791324736225,
+   0.4848349687778769,
+   0.6008902077151336,
+   0.5483870967741935,
+   0.7352941176470589,
+   0.07272727272727272,
+   0.1346153846153846,
+   0.04195804195804196
+  ],
+  "per_class_specificity": [
+   0.8809586515670266,
+   0.938953488372093,
+   0.9512072434607646,
+   0.9439377085650723,
+   0.7256827982750359,
+   1.0,
+   1.0,
+   0.9995562458398047
+  ],
+  "per_class_support": [
+   853,
+   2242,
+   674,
+   155,
+   476,
+   55,
+   52,
+   143
+  ],
+  "confusion_matrix": [
+   [
+    514,
+    89,
+    26,
+    28,
+    196,
+    0,
+    0,
+    0
+   ],
+   [
+    348,
+    1087,
+    101,
+    26,
+    679,
+    0,
+    0,
+    1
+   ],
+   [
+    25,
+    15,
+    405,
+    103,
+    126,
+    0,
+    0,
+    0
+   ],
+   [
+    8,
+    2,
+    12,
+    85,
+    48,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    24,
+    21,
+    42,
+    350,
+    0,
+    0,
+    0
+   ],
+   [
+    8,
+    6,
+    7,
+    4,
+    25,
+    4,
+    0,
+    1
+   ],
+   [
+    5,
+    10,
+    4,
+    0,
+    26,
+    0,
+    7,
+    0
+   ],
+   [
+    19,
+    1,
+    23,
+    49,
+    45,
+    0,
+    0,
+    6
+   ]
+  ],
+  "per_site_accuracy": {
+   "c0": 0.5263793797825211,
+   "c1": 0.5638432364096081,
+   "c2": 0.5327380952380952,
+   "c3": 0.504424778761062,
+   "c4": 0.5487804878048781,
+   "c5": 0.32954545454545453
+  }
+ }
+}

@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+env/
+
+# Datasets: never committed
+data/
+
+# Generated at run time
+results/
+results_v2/logs/
+
+# OS
+.DS_Store
+Thumbs.db

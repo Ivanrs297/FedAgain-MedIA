@@ -1,0 +1,262 @@
+{
+ "run_key": "RFLPA_KIDNEY_MULTISITE_natural_k10_r10_e1_cr0.6_sev3_pm-label_flip_vgrp_s44",
+ "status": "completed",
+ "host": "gpu-21",
+ "started_at": "2026-12-08 08:45:55",
+ "updated_at": "2026-12-08 09:00:10",
+ "config": {
+  "model": "RESNET18",
+  "strategy": "RFLPA",
+  "dataset": "KIDNEY_MULTISITE",
+  "data_distribution": "natural",
+  "num_clients": 10,
+  "num_rounds": 10,
+  "local_epochs": 1,
+  "batch_size": 32,
+  "learning_rate": 0.01,
+  "use_pretrained": true,
+  "corrupt_clients": true,
+  "corrupt_ratio": 0.6,
+  "corruption_severity": 3,
+  "poison_mode": "label_flip",
+  "trust_mode": "",
+  "trust_alpha": "",
+  "trust_beta": "",
+  "epsilon": "",
+  "norm_mode": "",
+  "norm_temperature": "",
+  "mix_lambda": "",
+  "local_bn": "",
+  "trust_ema": "",
+  "weight_cap": "",
+  "e_mode": "",
+  "d_mode": "",
+  "root_per_class": 20,
+  "root_mode": "clean",
+  "root_site": "",
+  "boba_f": "",
+  "val_split": "group",
+  "seed": 44,
+  "data_version": "v2"
+ },
+ "rounds_completed": 10,
+ "rounds": [
+  {
+   "round": 1,
+   "timestamp": "2026-12-08 08:47:19",
+   "accuracy": 0.3319556951562242,
+   "loss": 2.1765840117868622
+  },
+  {
+   "round": 2,
+   "timestamp": "2026-12-08 08:48:43",
+   "accuracy": 0.1502727723590676,
+   "loss": 2.1578545513905976
+  },
+  {
+   "round": 3,
+   "timestamp": "2026-12-08 08:50:07",
+   "accuracy": 0.25078525376095223,
+   "loss": 2.2772910789439553
+  },
+  {
+   "round": 4,
+   "timestamp": "2026-12-08 08:51:33",
+   "accuracy": 0.328318730368656,
+   "loss": 1.959328471045745
+  },
+  {
+   "round": 5,
+   "timestamp": "2026-12-08 08:52:58",
+   "accuracy": 0.27921970573648536,
+   "loss": 2.001013535731717
+  },
+  {
+   "round": 6,
+   "timestamp": "2026-12-08 08:54:23",
+   "accuracy": 0.14068441064638784,
+   "loss": 2.187910592556
+  },
+  {
+   "round": 7,
+   "timestamp": "2026-12-08 08:55:48",
+   "accuracy": 0.3159199867746735,
+   "loss": 2.2136624662499678
+  },
+  {
+   "round": 8,
+   "timestamp": "2026-12-08 08:57:13",
+   "accuracy": 0.2654984294924781,
+   "loss": 2.09826893931941
+  },
+  {
+   "round": 9,
+   "timestamp": "2026-12-08 08:58:39",
+   "accuracy": 0.28021160522400396,
+   "loss": 2.08773046230015
+  },
+  {
+   "round": 10,
+   "timestamp": "2026-12-08 09:00:04",
+   "accuracy": 0.11109274260208299,
+   "loss": 2.1230565328347057
+  }
+ ],
+ "final_metrics": {
+  "accuracy": 0.11109274260208299,
+  "precision": 0.1807521678500231,
+  "recall": 0.11902179430115334,
+  "f1": 0.03560422055701034,
+  "balanced_accuracy": 0.11902179430115334,
+  "class_names": [
+   "HAP",
+   "IIIa",
+   "IIa",
+   "IVa",
+   "IVa2",
+   "IVc",
+   "IVd",
+   "Ia",
+   "Va"
+  ],
+  "per_class_sensitivity": [
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.018627450980392157,
+   0.0,
+   0.0,
+   0.052568697729988054
+  ],
+  "per_class_specificity": [
+   1.0,
+   0.01488970588235294,
+   0.9998180825905039,
+   1.0,
+   1.0,
+   0.9982103797971764,
+   1.0,
+   1.0,
+   0.9984650805832693
+  ],
+  "per_class_support": [
+   200,
+   609,
+   552,
+   386,
+   424,
+   1020,
+   969,
+   1052,
+   837
+  ],
+  "confusion_matrix": [
+   [
+    0,
+    194,
+    0,
+    0,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    609,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    552,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    384,
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    424,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    994,
+    0,
+    0,
+    0,
+    19,
+    0,
+    0,
+    7
+   ],
+   [
+    0,
+    967,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    1051,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    793,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    44
+   ]
+  ],
+  "per_site_accuracy": {
+   "A": 0.009912767644726407,
+   "B": 0.18822518263859045,
+   "C": 0.17416666666666666
+  }
+ }
+}

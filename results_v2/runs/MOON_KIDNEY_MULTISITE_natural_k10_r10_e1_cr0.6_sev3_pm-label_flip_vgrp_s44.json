@@ -1,0 +1,262 @@
+{
+ "run_key": "MOON_KIDNEY_MULTISITE_natural_k10_r10_e1_cr0.6_sev3_pm-label_flip_vgrp_s44",
+ "status": "completed",
+ "host": "gpu-21",
+ "started_at": "2026-12-08 08:27:09",
+ "updated_at": "2026-12-08 08:45:50",
+ "config": {
+  "model": "RESNET18",
+  "strategy": "MOON",
+  "dataset": "KIDNEY_MULTISITE",
+  "data_distribution": "natural",
+  "num_clients": 10,
+  "num_rounds": 10,
+  "local_epochs": 1,
+  "batch_size": 32,
+  "learning_rate": 0.01,
+  "use_pretrained": true,
+  "corrupt_clients": true,
+  "corrupt_ratio": 0.6,
+  "corruption_severity": 3,
+  "poison_mode": "label_flip",
+  "trust_mode": "",
+  "trust_alpha": "",
+  "trust_beta": "",
+  "epsilon": "",
+  "norm_mode": "",
+  "norm_temperature": "",
+  "mix_lambda": "",
+  "local_bn": "",
+  "trust_ema": "",
+  "weight_cap": "",
+  "e_mode": "",
+  "d_mode": "",
+  "root_per_class": "",
+  "root_mode": "",
+  "root_site": "",
+  "boba_f": "",
+  "val_split": "group",
+  "seed": 44,
+  "data_version": "v2"
+ },
+ "rounds_completed": 10,
+ "rounds": [
+  {
+   "round": 1,
+   "timestamp": "2026-12-08 08:29:01",
+   "accuracy": 0.18631178707224336,
+   "loss": 2.11000728544436
+  },
+  {
+   "round": 2,
+   "timestamp": "2026-12-08 08:30:52",
+   "accuracy": 0.1494461894528021,
+   "loss": 2.1473320220646106
+  },
+  {
+   "round": 3,
+   "timestamp": "2026-12-08 08:32:43",
+   "accuracy": 0.2646718465862126,
+   "loss": 2.0836375638058313
+  },
+  {
+   "round": 4,
+   "timestamp": "2026-12-08 08:34:35",
+   "accuracy": 0.2588857662423541,
+   "loss": 2.0892742382852654
+  },
+  {
+   "round": 5,
+   "timestamp": "2026-12-08 08:36:26",
+   "accuracy": 0.24103157546701934,
+   "loss": 2.074620758859735
+  },
+  {
+   "round": 6,
+   "timestamp": "2026-12-08 08:38:18",
+   "accuracy": 0.22764093238551827,
+   "loss": 2.101673004501744
+  },
+  {
+   "round": 7,
+   "timestamp": "2026-12-08 08:40:09",
+   "accuracy": 0.2731029922301207,
+   "loss": 2.0368952644498726
+  },
+  {
+   "round": 8,
+   "timestamp": "2026-12-08 08:42:01",
+   "accuracy": 0.28252603736154736,
+   "loss": 2.030009152387318
+  },
+  {
+   "round": 9,
+   "timestamp": "2026-12-08 08:43:53",
+   "accuracy": 0.14184162671515954,
+   "loss": 2.168114758165259
+  },
+  {
+   "round": 10,
+   "timestamp": "2026-12-08 08:45:44",
+   "accuracy": 0.30864605719953714,
+   "loss": 1.9969976092639723
+  }
+ ],
+ "final_metrics": {
+  "accuracy": 0.30864605719953714,
+  "precision": 0.11037507378967813,
+  "recall": 0.21764073757269253,
+  "f1": 0.14103141397655802,
+  "balanced_accuracy": 0.21764073757269253,
+  "class_names": [
+   "HAP",
+   "IIIa",
+   "IIa",
+   "IVa",
+   "IVa2",
+   "IVc",
+   "IVd",
+   "Ia",
+   "Va"
+  ],
+  "per_class_sensitivity": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.503921568627451,
+   0.0,
+   0.629277566539924,
+   0.8255675029868578
+  ],
+  "per_class_specificity": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.9998222222222222,
+   0.8512626764764367,
+   1.0,
+   0.7486491895137082,
+   0.5823100537221796
+  ],
+  "per_class_support": [
+   200,
+   609,
+   552,
+   386,
+   424,
+   1020,
+   969,
+   1052,
+   837
+  ],
+  "confusion_matrix": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    64,
+    0,
+    90,
+    46
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    20,
+    0,
+    237,
+    352
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    0,
+    457,
+    92
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    126,
+    0,
+    92,
+    168
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    8,
+    416
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    514,
+    0,
+    118,
+    388
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    1,
+    416,
+    0,
+    115,
+    437
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    112,
+    0,
+    662,
+    278
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    7,
+    0,
+    139,
+    691
+   ]
+  ],
+  "per_site_accuracy": {
+   "A": 0.2751784298176051,
+   "B": 0.4164159862483885,
+   "C": 0.17
+  }
+ }
+}

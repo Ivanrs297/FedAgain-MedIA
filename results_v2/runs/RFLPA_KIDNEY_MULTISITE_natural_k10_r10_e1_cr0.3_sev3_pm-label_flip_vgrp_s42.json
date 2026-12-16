@@ -1,0 +1,262 @@
+{
+ "run_key": "RFLPA_KIDNEY_MULTISITE_natural_k10_r10_e1_cr0.3_sev3_pm-label_flip_vgrp_s42",
+ "status": "completed",
+ "host": "gpu-17",
+ "started_at": "2026-12-08 06:02:44",
+ "updated_at": "2026-12-08 06:17:48",
+ "config": {
+  "model": "RESNET18",
+  "strategy": "RFLPA",
+  "dataset": "KIDNEY_MULTISITE",
+  "data_distribution": "natural",
+  "num_clients": 10,
+  "num_rounds": 10,
+  "local_epochs": 1,
+  "batch_size": 32,
+  "learning_rate": 0.01,
+  "use_pretrained": true,
+  "corrupt_clients": true,
+  "corrupt_ratio": 0.3,
+  "corruption_severity": 3,
+  "poison_mode": "label_flip",
+  "trust_mode": "",
+  "trust_alpha": "",
+  "trust_beta": "",
+  "epsilon": "",
+  "norm_mode": "",
+  "norm_temperature": "",
+  "mix_lambda": "",
+  "local_bn": "",
+  "trust_ema": "",
+  "weight_cap": "",
+  "e_mode": "",
+  "d_mode": "",
+  "root_per_class": 20,
+  "root_mode": "clean",
+  "root_site": "",
+  "boba_f": "",
+  "val_split": "group",
+  "seed": 42,
+  "data_version": "v2"
+ },
+ "rounds_completed": 10,
+ "rounds": [
+  {
+   "round": 1,
+   "timestamp": "2026-12-08 06:04:13",
+   "accuracy": 0.2519424698297239,
+   "loss": 2.3143625130778864
+  },
+  {
+   "round": 2,
+   "timestamp": "2026-12-08 06:05:42",
+   "accuracy": 0.2972392130930732,
+   "loss": 1.8580539486910168
+  },
+  {
+   "round": 3,
+   "timestamp": "2026-12-08 06:07:11",
+   "accuracy": 0.3170772028434452,
+   "loss": 2.0394252655537506
+  },
+  {
+   "round": 4,
+   "timestamp": "2026-12-08 06:08:42",
+   "accuracy": 0.26930071086129936,
+   "loss": 2.172434110076804
+  },
+  {
+   "round": 5,
+   "timestamp": "2026-12-08 06:10:12",
+   "accuracy": 0.31029922301206814,
+   "loss": 2.2104771327031285
+  },
+  {
+   "round": 6,
+   "timestamp": "2026-12-08 06:11:42",
+   "accuracy": 0.3514630517440899,
+   "loss": 1.8833158773419103
+  },
+  {
+   "round": 7,
+   "timestamp": "2026-12-08 06:13:11",
+   "accuracy": 0.27525210778641096,
+   "loss": 1.975666877784227
+  },
+  {
+   "round": 8,
+   "timestamp": "2026-12-08 06:14:41",
+   "accuracy": 0.4061828401388659,
+   "loss": 2.339861981531507
+  },
+  {
+   "round": 9,
+   "timestamp": "2026-12-08 06:16:11",
+   "accuracy": 0.20085964622251612,
+   "loss": 2.7338427354728707
+  },
+  {
+   "round": 10,
+   "timestamp": "2026-12-08 06:17:42",
+   "accuracy": 0.3296412630186808,
+   "loss": 2.3597118274847926
+  }
+ ],
+ "final_metrics": {
+  "accuracy": 0.3296412630186808,
+  "precision": 0.13266240792144932,
+  "recall": 0.23417205405586927,
+  "f1": 0.15504673634001398,
+  "balanced_accuracy": 0.23417205405586927,
+  "class_names": [
+   "HAP",
+   "IIIa",
+   "IIa",
+   "IVa",
+   "IVa2",
+   "IVc",
+   "IVd",
+   "Ia",
+   "Va"
+  ],
+  "per_class_sensitivity": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.4470588235294118,
+   0.0,
+   0.6891634980988594,
+   0.9713261648745519
+  ],
+  "per_class_specificity": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.911513223304832,
+   1.0,
+   0.8298979387632579,
+   0.47045280122793554
+  ],
+  "per_class_support": [
+   200,
+   609,
+   552,
+   386,
+   424,
+   1020,
+   969,
+   1052,
+   837
+  ],
+  "confusion_matrix": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    10,
+    0,
+    27,
+    163
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    15,
+    0,
+    59,
+    535
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    100,
+    452
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    132,
+    0,
+    27,
+    227
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    145,
+    279
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    456,
+    0,
+    217,
+    347
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    224,
+    0,
+    251,
+    494
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    64,
+    0,
+    725,
+    263
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    24,
+    813
+   ]
+  ],
+  "per_site_accuracy": {
+   "A": 0.30174464710547183,
+   "B": 0.46325741297808337,
+   "C": 0.12916666666666668
+  }
+ }
+}

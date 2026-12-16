@@ -1,0 +1,114 @@
+\begin{table}[H]\centering\scriptsize
+\caption{\rii{Daudon-MIX (A): sensitivity (Se) and specificity (Sp) per subtype (\%, mean over $5$ seeds). Top: no corruption; bottom: $60\%$ label-flipping clients (Oracle: benign clients only).}}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lcccccccccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{IVa} & \multicolumn{2}{c}{IVa2} & \multicolumn{2}{c}{IVc} & \multicolumn{2}{c}{IVd} & \multicolumn{2}{c}{Ia} & \multicolumn{2}{c}{Va} \\
+Method & Se & Sp & Se & Sp & Se & Sp & Se & Sp & Se & Sp & Se & Sp \\
+\midrule
+FedAvg & 59 & 94 & 80 & 98 & 67 & 92 & 33 & 95 & 98 & 89 & 93 & 98 \\
+FedProx & 56 & 94 & 75 & 98 & 69 & 91 & 29 & 96 & 98 & 88 & 93 & 97 \\
+FedMedian & 62 & 93 & 78 & 97 & 68 & 92 & 29 & 96 & 97 & 88 & 92 & 98 \\
+Bulyan & 67 & 94 & 71 & 99 & 65 & 93 & 33 & 96 & 99 & 86 & 92 & 98 \\
+FedBN & 61 & 93 & 81 & 98 & 71 & 92 & 32 & 95 & 98 & 91 & 93 & 98 \\
+SCAFFOLD & 66 & 92 & 80 & 98 & 64 & 90 & 33 & 95 & 95 & 92 & 91 & 98 \\
+MOON & 67 & 94 & 80 & 98 & 72 & 91 & 29 & 97 & 97 & 90 & 94 & 97 \\
+FedDyn & 54 & 94 & 66 & 97 & 64 & 88 & 38 & 92 & 88 & 92 & 89 & 98 \\
+RFLPA & 57 & 92 & 77 & 97 & 75 & 90 & 26 & 98 & 97 & 90 & 93 & 98 \\
+BOBA & 65 & 93 & 79 & 98 & 69 & 92 & 31 & 97 & 97 & 89 & 92 & 97 \\
+FedAgain & 66 & 92 & 84 & 97 & 67 & 93 & 29 & 96 & 98 & 91 & 92 & 99 \\
+FedAgain$_{\lambda=0.5}$ & 67 & 93 & 81 & 97 & 66 & 92 & 30 & 96 & 98 & 90 & 93 & 99 \\
+\midrule
+FedAvg & 50 & 82 & 40 & 92 & 39 & 87 & 19 & 92 & 56 & 84 & 48 & 93 \\
+FedProx & 44 & 88 & 46 & 90 & 47 & 82 & 18 & 90 & 54 & 82 & 28 & 96 \\
+FedMedian & 47 & 88 & 47 & 92 & 47 & 83 & 19 & 91 & 53 & 85 & 44 & 93 \\
+Bulyan & 49 & 86 & 42 & 88 & 45 & 84 & 15 & 92 & 59 & 86 & 40 & 94 \\
+FedBN & 50 & 84 & 41 & 95 & 42 & 87 & 13 & 94 & 68 & 74 & 38 & 96 \\
+SCAFFOLD & 60 & 83 & 39 & 94 & 36 & 93 & 16 & 93 & 69 & 82 & 62 & 90 \\
+MOON & 58 & 84 & 44 & 94 & 52 & 84 & 16 & 94 & 61 & 84 & 40 & 94 \\
+FedDyn & 11 & 90 & 33 & 88 & 23 & 83 & 33 & 73 & 12 & 89 & 34 & 86 \\
+RFLPA & 62 & 83 & 8 & 100 & 62 & 86 & 12 & 95 & 74 & 90 & 81 & 86 \\
+BOBA & 47 & 86 & 40 & 92 & 37 & 88 & 27 & 83 & 43 & 90 & 49 & 89 \\
+FedAgain & 55 & 94 & 64 & 98 & 67 & 90 & 27 & 93 & 85 & 86 & 80 & 96 \\
+FedAgain$_{\lambda=0.5}$ & 52 & 90 & 44 & 97 & 49 & 92 & 22 & 92 & 77 & 73 & 55 & 95 \\
+Oracle (benign only) & 70 & 93 & 83 & 97 & 69 & 93 & 26 & 96 & 94 & 91 & 91 & 97 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]\centering\scriptsize
+\caption{\rii{Jonathan-MIX (B): sensitivity (Se) and specificity (Sp) per subtype (\%, mean over $5$ seeds). Top: no corruption; bottom: $60\%$ label-flipping clients (Oracle: benign clients only).}}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lcccccccccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{IIIa} & \multicolumn{2}{c}{IIa} & \multicolumn{2}{c}{IVc} & \multicolumn{2}{c}{IVd} & \multicolumn{2}{c}{Ia} & \multicolumn{2}{c}{Va} \\
+Method & Se & Sp & Se & Sp & Se & Sp & Se & Sp & Se & Sp & Se & Sp \\
+\midrule
+FedAvg & 68 & 98 & 100 & 100 & 55 & 88 & 55 & 91 & 73 & 99 & 96 & 94 \\
+FedProx & 63 & 99 & 100 & 100 & 51 & 89 & 60 & 90 & 73 & 98 & 98 & 93 \\
+FedMedian & 63 & 98 & 100 & 100 & 52 & 90 & 68 & 90 & 72 & 99 & 97 & 93 \\
+Bulyan & 65 & 98 & 100 & 99 & 49 & 90 & 58 & 89 & 74 & 97 & 93 & 93 \\
+FedBN & 71 & 98 & 100 & 99 & 47 & 88 & 61 & 90 & 73 & 99 & 93 & 95 \\
+SCAFFOLD & 57 & 97 & 100 & 98 & 43 & 92 & 54 & 91 & 80 & 95 & 88 & 92 \\
+MOON & 67 & 98 & 100 & 99 & 54 & 89 & 58 & 90 & 71 & 99 & 94 & 94 \\
+FedDyn & 65 & 96 & 97 & 98 & 58 & 88 & 39 & 92 & 74 & 98 & 88 & 93 \\
+RFLPA & 73 & 97 & 100 & 98 & 40 & 92 & 59 & 90 & 79 & 95 & 87 & 95 \\
+BOBA & 67 & 98 & 99 & 99 & 46 & 91 & 68 & 90 & 78 & 98 & 95 & 94 \\
+FedAgain & 76 & 93 & 100 & 99 & 56 & 86 & 41 & 92 & 71 & 99 & 81 & 96 \\
+FedAgain$_{\lambda=0.5}$ & 74 & 97 & 100 & 99 & 60 & 87 & 53 & 92 & 72 & 99 & 90 & 95 \\
+\midrule
+FedAvg & 48 & 79 & 6 & 93 & 45 & 81 & 27 & 80 & 24 & 93 & 26 & 89 \\
+FedProx & 48 & 80 & 20 & 96 & 47 & 79 & 57 & 81 & 21 & 94 & 26 & 93 \\
+FedMedian & 46 & 92 & 80 & 93 & 47 & 83 & 22 & 93 & 43 & 93 & 48 & 84 \\
+Bulyan & 56 & 88 & 90 & 91 & 58 & 85 & 20 & 93 & 45 & 96 & 53 & 92 \\
+FedBN & 54 & 77 & 56 & 90 & 32 & 87 & 33 & 91 & 36 & 95 & 43 & 91 \\
+SCAFFOLD & 41 & 86 & 82 & 88 & 33 & 91 & 39 & 87 & 52 & 94 & 43 & 93 \\
+MOON & 54 & 68 & 4 & 98 & 39 & 83 & 24 & 88 & 25 & 89 & 21 & 88 \\
+FedDyn & 56 & 62 & 4 & 99 & 17 & 89 & 19 & 89 & 28 & 90 & 35 & 83 \\
+RFLPA & 23 & 98 & 97 & 92 & 57 & 84 & 6 & 98 & 50 & 89 & 83 & 82 \\
+BOBA & 61 & 92 & 93 & 93 & 55 & 87 & 13 & 96 & 69 & 89 & 58 & 93 \\
+FedAgain & 59 & 97 & 99 & 97 & 48 & 91 & 60 & 89 & 70 & 97 & 80 & 92 \\
+FedAgain$_{\lambda=0.5}$ & 67 & 83 & 58 & 97 & 49 & 80 & 27 & 93 & 43 & 97 & 69 & 93 \\
+Oracle (benign only) & 64 & 98 & 100 & 99 & 46 & 93 & 70 & 89 & 78 & 98 & 92 & 93 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]\centering\scriptsize
+\caption{\rii{MyStone (C): sensitivity (Se) and specificity (Sp) per subtype (\%, mean over $5$ seeds). Top: no corruption; bottom: $60\%$ label-flipping clients (Oracle: benign clients only).}}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lcccccccccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Ia} & \multicolumn{2}{c}{IIa} & \multicolumn{2}{c}{HAP} & \multicolumn{2}{c}{IVc} & \multicolumn{2}{c}{IVd} & \multicolumn{2}{c}{IIIa} \\
+Method & Se & Sp & Se & Sp & Se & Sp & Se & Sp & Se & Sp & Se & Sp \\
+\midrule
+FedAvg & 55 & 94 & 45 & 95 & 62 & 88 & 40 & 94 & 63 & 89 & 91 & 91 \\
+FedProx & 58 & 93 & 46 & 95 & 66 & 81 & 34 & 94 & 49 & 92 & 92 & 94 \\
+FedMedian & 56 & 94 & 49 & 94 & 69 & 81 & 34 & 96 & 46 & 92 & 93 & 92 \\
+Bulyan & 55 & 93 & 36 & 95 & 67 & 81 & 38 & 93 & 37 & 96 & 91 & 88 \\
+FedBN & 58 & 93 & 53 & 94 & 68 & 84 & 42 & 93 & 50 & 95 & 92 & 94 \\
+SCAFFOLD & 58 & 94 & 50 & 92 & 63 & 82 & 30 & 96 & 49 & 91 & 87 & 93 \\
+MOON & 56 & 94 & 49 & 95 & 60 & 89 & 49 & 93 & 71 & 91 & 92 & 92 \\
+FedDyn & 24 & 90 & 37 & 73 & 40 & 83 & 22 & 92 & 29 & 90 & 46 & 90 \\
+RFLPA & 44 & 92 & 52 & 87 & 49 & 88 & 31 & 93 & 70 & 86 & 58 & 95 \\
+BOBA & 51 & 95 & 62 & 89 & 46 & 82 & 50 & 86 & 33 & 94 & 74 & 97 \\
+FedAgain & 61 & 93 & 53 & 94 & 60 & 89 & 40 & 93 & 68 & 92 & 91 & 95 \\
+FedAgain$_{\lambda=0.5}$ & 60 & 92 & 54 & 93 & 62 & 83 & 37 & 94 & 48 & 94 & 90 & 95 \\
+\midrule
+FedAvg & 28 & 87 & 21 & 94 & 29 & 85 & 17 & 91 & 52 & 80 & 65 & 85 \\
+FedProx & 26 & 94 & 27 & 92 & 46 & 84 & 41 & 81 & 30 & 89 & 63 & 87 \\
+FedMedian & 28 & 85 & 32 & 85 & 17 & 92 & 35 & 84 & 37 & 87 & 54 & 88 \\
+Bulyan & 32 & 92 & 24 & 90 & 46 & 82 & 37 & 86 & 30 & 87 & 60 & 87 \\
+FedBN & 29 & 90 & 38 & 83 & 38 & 87 & 46 & 87 & 41 & 89 & 45 & 92 \\
+SCAFFOLD & 42 & 88 & 27 & 89 & 50 & 84 & 34 & 86 & 38 & 88 & 48 & 92 \\
+MOON & 36 & 90 & 24 & 93 & 43 & 85 & 31 & 88 & 53 & 85 & 64 & 88 \\
+FedDyn & 36 & 70 & 13 & 93 & 32 & 76 & 4 & 98 & 21 & 80 & 28 & 91 \\
+RFLPA & 32 & 94 & 31 & 93 & 47 & 86 & 44 & 85 & 60 & 85 & 56 & 91 \\
+BOBA & 50 & 77 & 23 & 92 & 20 & 93 & 41 & 76 & 28 & 88 & 35 & 93 \\
+FedAgain & 55 & 85 & 31 & 88 & 52 & 83 & 30 & 93 & 29 & 91 & 61 & 92 \\
+FedAgain$_{\lambda=0.5}$ & 38 & 90 & 25 & 91 & 49 & 79 & 17 & 95 & 47 & 85 & 66 & 89 \\
+Oracle (benign only) & 50 & 92 & 57 & 90 & 67 & 77 & 35 & 94 & 39 & 95 & 78 & 97 \\
+\bottomrule
+\end{tabular}
+\end{table}
+

@@ -1,0 +1,194 @@
+{
+ "run_key": "FedAgain_DAUDON_MIX_non-iid-label_k10_r10_e1_cr0.6_sev3_pm-label_flip_tm-divergence_only_ema0.5_vgrp_s42",
+ "status": "completed",
+ "host": "gpu-01",
+ "started_at": "2026-12-08 01:51:05",
+ "updated_at": "2026-12-08 01:56:10",
+ "config": {
+  "model": "RESNET18",
+  "strategy": "FedAgain",
+  "dataset": "DAUDON_MIX",
+  "data_distribution": "non-iid-label",
+  "num_clients": 10,
+  "num_rounds": 10,
+  "local_epochs": 1,
+  "batch_size": 32,
+  "learning_rate": 0.01,
+  "use_pretrained": true,
+  "corrupt_clients": true,
+  "corrupt_ratio": 0.6,
+  "corruption_severity": 3,
+  "poison_mode": "label_flip",
+  "trust_mode": "divergence_only",
+  "trust_alpha": 1.0,
+  "trust_beta": 1.0,
+  "epsilon": 1e-06,
+  "norm_mode": "sum_to_one",
+  "norm_temperature": 1.0,
+  "mix_lambda": 0.0,
+  "local_bn": false,
+  "trust_ema": 0.5,
+  "weight_cap": 0.0,
+  "e_mode": "loss",
+  "d_mode": "float",
+  "root_per_class": "",
+  "root_mode": "",
+  "root_site": "",
+  "boba_f": "",
+  "val_split": "group",
+  "seed": 42,
+  "data_version": "v2"
+ },
+ "rounds_completed": 10,
+ "rounds": [
+  {
+   "round": 1,
+   "timestamp": "2026-12-08 01:51:32",
+   "accuracy": 0.33505154639175255,
+   "loss": 1.6034129246880737
+  },
+  {
+   "round": 2,
+   "timestamp": "2026-12-08 01:52:01",
+   "accuracy": 0.44488501189532115,
+   "loss": 1.5111867317670509
+  },
+  {
+   "round": 3,
+   "timestamp": "2026-12-08 01:52:30",
+   "accuracy": 0.4159397303727201,
+   "loss": 1.5251043461546112
+  },
+  {
+   "round": 4,
+   "timestamp": "2026-12-08 01:53:00",
+   "accuracy": 0.4409199048374306,
+   "loss": 1.4844000143340872
+  },
+  {
+   "round": 5,
+   "timestamp": "2026-12-08 01:53:31",
+   "accuracy": 0.4393338620142744,
+   "loss": 1.482863557866857
+  },
+  {
+   "round": 6,
+   "timestamp": "2026-12-08 01:54:02",
+   "accuracy": 0.5091197462331483,
+   "loss": 1.3840273679057253
+  },
+  {
+   "round": 7,
+   "timestamp": "2026-12-08 01:54:33",
+   "accuracy": 0.3758921490880254,
+   "loss": 1.5979056154625326
+  },
+  {
+   "round": 8,
+   "timestamp": "2026-12-08 01:55:04",
+   "accuracy": 0.5214115781126091,
+   "loss": 1.2935807901092722
+  },
+  {
+   "round": 9,
+   "timestamp": "2026-12-08 01:55:35",
+   "accuracy": 0.35646312450436163,
+   "loss": 1.7320681108704097
+  },
+  {
+   "round": 10,
+   "timestamp": "2026-12-08 01:56:06",
+   "accuracy": 0.5047581284694687,
+   "loss": 1.2961225909522818
+  }
+ ],
+ "final_metrics": {
+  "accuracy": 0.5047581284694687,
+  "precision": 0.5947982067812423,
+  "recall": 0.5064716606038162,
+  "f1": 0.49466457127257235,
+  "balanced_accuracy": 0.5064716606038162,
+  "class_names": [
+   "MIX-Subtype_IVa",
+   "MIX-Subtype_IVa2",
+   "MIX-Subtype_IVc",
+   "MIX-Subtype_IVd",
+   "MIX-Subtype_Ia",
+   "MIX-Subtype_Va"
+  ],
+  "per_class_sensitivity": [
+   0.6502590673575129,
+   0.5330188679245284,
+   0.2772511848341232,
+   0.23201856148491878,
+   0.9303944315545244,
+   0.4158878504672897
+  ],
+  "per_class_specificity": [
+   0.8951310861423221,
+   0.9604385128693994,
+   0.979047619047619,
+   0.9244380679100909,
+   0.6633189861310378,
+   0.9828080229226361
+  ],
+  "per_class_support": [
+   386,
+   424,
+   422,
+   431,
+   431,
+   428
+  ],
+  "confusion_matrix": [
+   [
+    251,
+    18,
+    9,
+    97,
+    11,
+    0
+   ],
+   [
+    9,
+    226,
+    4,
+    0,
+    181,
+    4
+   ],
+   [
+    115,
+    8,
+    117,
+    44,
+    129,
+    9
+   ],
+   [
+    91,
+    38,
+    28,
+    100,
+    151,
+    23
+   ],
+   [
+    3,
+    14,
+    0,
+    13,
+    401,
+    0
+   ],
+   [
+    6,
+    5,
+    3,
+    4,
+    232,
+    178
+   ]
+  ]
+ }
+}
