@@ -6,9 +6,9 @@ Code, run logs and analysis scripts for the manuscript
 > Endoscopic Kidney Stone Recognition*
 
 Every result of the manuscript and of its Supplementary Material comes from **one
-experiment set of 1,932 runs**: 1,914 runs of a frozen protocol, with an analysis
-specified before it was run, and 18 runs of an additive trust rule added
-afterwards. All the run logs are shipped here.
+experiment set of 2,082 runs**: 1,914 runs of a frozen protocol, with an analysis
+specified before it was run, and 168 runs added afterwards (18 of an additive
+trust rule and 150 that vary the label-flipping protocol, block FSi). All the run logs are shipped here.
 
 **The tables and figures of results regenerate offline from these logs (Section 5).** No
 data, no GPU and no re-training are needed to check the reported numbers.
@@ -31,7 +31,7 @@ The package is self-contained: run every command **from this folder**.
 │   ├── paper_final.py           # every table / figure / number of the manuscript
 │   └── _datasets.py             # shared paths and labels
 ├── tests/                       # unit tests (no data needed)
-├── results_v2/                  # logs of the 1,932 runs + the analysis outputs
+├── results_v2/                  # logs of the 2,082 runs + the analysis outputs
 └── data_splits_checksums/       # SHA-256 of the split files (no file names published)
 ```
 
@@ -121,7 +121,7 @@ FEDAGAIN_DATA_VERSION=v2 FEDAGAIN_CONFIG_OVERRIDES='{"STRATEGY": "FedAgain",
   "FEDAGAIN_TRUST_EMA": 0.5, "VAL_SPLIT_MODE": "group", "SEED": 42}' python main.py
 ```
 
-The exact overrides of all 1,932 runs are in `results_v2/queue.json`.
+The exact overrides of all 2,082 runs are in `results_v2/queue.json`.
 
 Strategy names (`STRATEGY`): `FedAgain`; the ten baselines `FedAvg`, `FedProx`,
 `FedMedian`, `Bulyan`, `FedBN`, `Scaffold`, `MOON`, `FedDyn`, `RFLPA` and `BOBA`;
@@ -153,8 +153,8 @@ The benign-only reference is the strategy `FedAvgOracle`.
 ## 4. Re-running the whole study
 
 `results_v2/queue.json` is the complete job list of the final set. It is
-organized in blocks: F1 to F6 for the main protocol and FSa to FSh for the
-supplementary studies, inventoried in Supplementary Table S6. To re-run it
+organized in blocks: F1 to F6 for the main protocol and FSa to FSi for the
+supplementary studies, inventoried in Supplementary Table S8. To re-run it
 from scratch:
 
 ```bash
@@ -177,7 +177,7 @@ slightly from the shipped ones; the conclusions should not.
 bash scripts/round2/run_analysis.sh
 ```
 
-It takes well under a minute on a CPU and runs two analyses:
+It takes well under a minute on a CPU and runs three analyses:
 
 1. **`analysis/analyze_final.py`, the pre-specified analysis.** It writes
    `results_v2/analysis/final/final.md`, which contains:
@@ -197,6 +197,10 @@ It takes well under a minute on a CPU and runs two analyses:
 2. **`analysis/paper_final.py`.** It writes `results_v2/analysis/final/paper/`:
    the LaTeX rows of every table, `numbers.json` (every number quoted in the
    text), and `figures/`.
+3. **`analysis/analyze_lf_protocol.py`, block FSi.** Flip rate (25%, 50%, 100%)
+   and clean client validation labels under label flipping; its analysis was
+   fixed in the script before the runs. It writes
+   `results_v2/analysis/lf_protocol/lf_protocol.md` (Supplementary Section S4.8).
 
 | Manuscript | Output |
 |---|---|
@@ -215,12 +219,13 @@ It takes well under a minute on a CPU and runs two analyses:
 | Fig. 7 (mixing weight) | `paper/figures/lambda_tradeoff.png` |
 | Fig. S2 (trust-weight dynamics) | `paper/figures/trust_rounds_final.png` |
 | Tables S1-S5 (supplementary studies) | `paper/supp_{norm,eps,lambda,rounds,neff}.tex` |
-| Tables S7-S9 (per-subtype metrics) | `paper/supp_subtypes.tex` |
-| Table S6 (inventory of the runs) | `results_v2/queue.json` (blocks F1-F6, FSa-FSh) |
-| Table S10 (hyper-parameters) | `config.py` + the overrides in `results_v2/queue.json` |
+| Tables S6-S7 (flip rate, clean validation labels) | `results_v2/analysis/lf_protocol/lf_protocol.md` |
+| Table S8 (inventory of the runs) | `results_v2/queue.json` (blocks F1-F6, FSa-FSi) |
+| Tables S9-S11 (per-subtype metrics) | `paper/supp_subtypes.tex` |
+| Table S12 (hyper-parameters) | `config.py` + the overrides in `results_v2/queue.json` |
 | H2, H3 and the numbers in the text | `final.md`, `paper/numbers.json` |
 
-The shipped outputs are exactly what these two commands produce from the
+The shipped outputs are exactly what these commands produce from the
 shipped logs: after `bash scripts/round2/run_analysis.sh` in a fresh clone,
 `git status` shows no change.
 

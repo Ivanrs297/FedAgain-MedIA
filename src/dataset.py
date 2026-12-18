@@ -427,6 +427,15 @@ class LabelFlipDataset(Dataset):
         return img, label
 
 
+def clean_label_flip_val(client_dataset, ds_val):
+    """Validation split of a label-flipped client with its true labels
+    (LABEL_FLIP_VAL = "clean"): same images as ds_val, read from the dataset
+    the flip wraps. Any other client's split is returned unchanged."""
+    if not isinstance(client_dataset, LabelFlipDataset):
+        return ds_val
+    return torch.utils.data.Subset(client_dataset.base_dataset, list(ds_val.indices))
+
+
 class CIFAR10CDataset(Dataset):
     """
     CIFAR-10-C with Random Corruptions: Realistic robustness training and testing.
@@ -1271,6 +1280,10 @@ def load_data(dataset_name: str = "EMNIST", num_clients: int = 10, batch_size: i
                 [len_train, len_val],
                 generator=torch.Generator().manual_seed(seed)
             )
+        # LABEL_FLIP_VAL = "clean": a label-flipped client keeps the same split
+        # and the same flipped training labels, but validates on its true labels.
+        if getattr(cfg, "LABEL_FLIP_VAL", "poisoned") == "clean":
+            ds_val = clean_label_flip_val(client_dataset, ds_val)
         
         train_loaders.append(DataLoader(
             ds_train, batch_size=batch_size, shuffle=True,

@@ -93,6 +93,14 @@ def make_run_key(config: dict) -> str:
         pm = c.get("poison_mode")
         if pm and pm != "image":
             parts.append(f"pm-{pm}")
+        # Label-flip protocol variants (2026-12-17): untagged at the defaults
+        # (every label flipped, validation split flipped too).
+        if pm == "label_flip":
+            lfr = c.get("label_flip_ratio")
+            if lfr not in (None, "", 1, 1.0):
+                parts.append(f"lf{lfr}")
+            if c.get("label_flip_val") not in (None, "", "poisoned"):
+                parts.append(f"lfv{c['label_flip_val']}")
     else:
         parts.append("clean")
     tm = c.get("trust_mode")

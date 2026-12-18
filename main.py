@@ -436,6 +436,8 @@ if __name__ == "__main__":
         "corrupt_ratio": getattr(config, "CORRUPT_CLIENT_RATIO", 0.0),
         "corruption_severity": getattr(config, "CORRUPTION_SEVERITY", 0),
         "poison_mode": getattr(config, "POISON_MODE", "image"),
+        "label_flip_ratio": getattr(config, "LABEL_FLIP_RATIO", 1.0),
+        "label_flip_val": getattr(config, "LABEL_FLIP_VAL", "poisoned"),
         "trust_mode": getattr(config, "FEDAGAIN_TRUST_MODE", "combined_mult") if is_fedagain else "",
         "trust_alpha": getattr(config, "FEDAGAIN_ALPHA", 1.0) if is_fedagain else "",
         "trust_beta": getattr(config, "FEDAGAIN_BETA", 1.0) if is_fedagain else "",

@@ -69,6 +69,7 @@ PHASE_NAMES = {
     "FSf": "supp: BOBA with the true f",
     "FSg": "supp: 30 rounds",
     "FSh": "supp: additive trust score",
+    "FSi": "supp: label-flip protocol (flip rate, clean validation)",
 }
 
 

@@ -1,4 +1,4 @@
-"""Job list of the experiment set (1,932 runs). Writes results_v2/queue.json.
+"""Job list of the experiment set (2,082 runs: final_jobs 1,932 + lfp_jobs 150). Writes results_v2/queue.json.
 
 Protocol: specimen-disjoint data and client validation splits, 10 rounds. Methods: ten
 baselines, FedAgain with lambda = 0 and 0.5, and FedAvgOracle (FedAvg on the benign clients).
@@ -43,6 +43,26 @@ FINAL_IMG_RHOS = (0.3, 0.6)
 FINAL_MS_RHOS = (0.0, 0.3, 0.6)
 FINAL_ISIC_RHOS = (0.0, 0.34, 0.5)
 
+# FSi: label-flip protocol study (added after the final set had been analysed).
+# NOT part of final_jobs(), so analyze_final.py is unaffected.
+# Question: does FedAgain's advantage under label flipping depend on (i) every
+# label of a poisoned client being flipped and (ii) the flip also reaching the
+# client's validation split, where E_k is measured?
+# Design, fixed before any of these runs: the 3 kidney-stone datasets x seeds
+# 42-46, specimen-disjoint client validation, as the final set.
+#   (a) flip 25% and 50% of the labels (validation flipped at the same rate),
+#       rho = 0.6, for FedAgain (final), FedAvg, FedMedian and RFLPA (the
+#       strongest baseline at rho = 0.6 with every label flipped);
+#   (b) flip 100% of the training labels with clean validation labels,
+#       FedAgain only (no baseline uses the client validation split, so their
+#       100% runs of the final set are the reference), rho = 0.3 and 0.6.
+# The 100%-flip runs of the final set (phase F2) are the reference row.
+# Analysis: analysis/analyze_lf_protocol.py; every number is reported.
+LFP_STRATEGIES = ("FedAgain", "FedAvg", "FedMedian", "RFLPA")
+LFP_RATIOS = (0.25, 0.5)
+LFP_RHO = 0.6
+LFP_CLEAN_RHOS = (0.3, 0.6)
+
 
 def tracker_config(o):
     """Mirror of main.py's tracker_config for a set of config overrides."""
@@ -54,6 +74,8 @@ def tracker_config(o):
         "num_rounds": o["NUM_ROUNDS"], "local_epochs": o["LOCAL_EPOCHS"],
         "corrupt_clients": o["CORRUPT_CLIENTS"], "corrupt_ratio": o["CORRUPT_CLIENT_RATIO"],
         "corruption_severity": o["CORRUPTION_SEVERITY"], "poison_mode": o["POISON_MODE"],
+        "label_flip_ratio": o.get("LABEL_FLIP_RATIO", 1.0),
+        "label_flip_val": o.get("LABEL_FLIP_VAL", "poisoned"),
         "trust_mode": o["FEDAGAIN_TRUST_MODE"] if fa else "",
         "trust_alpha": o["FEDAGAIN_ALPHA"] if fa else "",
         "trust_beta": o["FEDAGAIN_BETA"] if fa else "",
@@ -80,14 +102,15 @@ def overrides(strategy, dataset, distribution, rho, seed, poison="image",
               norm="sum_to_one", tau=1.0, mix=0.0, clients=10, rounds=10, epochs=1,
               severity=3, root_per_class=20, root_mode="clean", root_site="",
               local_bn=False, trust_ema=0.0, e_mode="loss", d_mode="float",
-              weight_cap=0.0, boba_f=2, val_split="random"):
+              weight_cap=0.0, boba_f=2, val_split="random", lf_ratio=1.0,
+              lf_val="poisoned"):
     """Complete config override set: every key a run depends on is explicit, so
     nothing leaks from whatever state config.py is in."""
     return {
         "STRATEGY": strategy, "DATASET": dataset, "DATA_DISTRIBUTION": distribution,
         "NUM_CLIENTS": clients, "NUM_ROUNDS": rounds, "LOCAL_EPOCHS": epochs,
         "CORRUPT_CLIENTS": rho > 0, "CORRUPT_CLIENT_RATIO": rho,
-        "CORRUPTION_SEVERITY": severity, "POISON_MODE": poison, "LABEL_FLIP_RATIO": 1.0,
+        "CORRUPTION_SEVERITY": severity, "POISON_MODE": poison, "LABEL_FLIP_RATIO": lf_ratio,
         "FEDAGAIN_TRUST_MODE": trust_mode, "FEDAGAIN_ALPHA": alpha, "FEDAGAIN_BETA": beta,
         "FEDAGAIN_EPSILON": eps, "FEDAGAIN_NORM_MODE": norm,
         "FEDAGAIN_NORM_TEMPERATURE": tau, "FEDAGAIN_MIX_LAMBDA": mix,
@@ -102,6 +125,7 @@ def overrides(strategy, dataset, distribution, rho, seed, poison="image",
         **({"FEDAGAIN_WEIGHT_CAP": weight_cap} if weight_cap else {}),
         **({"BOBA_NUM_BYZ": boba_f} if boba_f != 2 else {}),
         **({"VAL_SPLIT_MODE": val_split} if val_split != "random" else {}),
+        **({"LABEL_FLIP_VAL": lf_val} if lf_val != "poisoned" else {}),
         # D_k mode: always explicit for FedAgain (default changed 2026-11-29).
         **({"FEDAGAIN_D_MODE": d_mode} if strategy == "FedAgain" else {}),
     }
@@ -166,9 +190,29 @@ def final_jobs():
     return out
 
 
+def lfp_jobs():
+    """The FSi label-flip protocol study: {key: ("FSi", overrides)}."""
+    out = {}
+
+    def add(s, ds, rho, seed, **kw):
+        v = dict(FINAL_FA[0]) if s == "FedAgain" else {}
+        o = overrides(s, ds, "non-iid-label", rho, seed, poison="label_flip",
+                      val_split="group", **v, **kw)
+        out[make_run_key(tracker_config(o))] = ("FSi", o)
+
+    for seed in FINAL_SEEDS_CLINICAL:
+        for ds in CLINICAL:
+            for r in LFP_RATIOS:
+                for s in LFP_STRATEGIES:
+                    add(s, ds, LFP_RHO, seed, lf_ratio=r)
+            for rho in LFP_CLEAN_RHOS:
+                add("FedAgain", ds, rho, seed, lf_val="clean")
+    return out
+
+
 def main():
     out = os.path.join(ROOT, "results_v2", "queue.json")
-    jobs = [{"key": k, "phase": p, "overrides": o} for k, (p, o) in final_jobs().items()]
+    jobs = [{"key": k, "phase": p, "overrides": o} for k, (p, o) in {**final_jobs(), **lfp_jobs()}.items()]
     with open(out, "w") as f:
         json.dump(jobs, f, indent=1)
     print(f"{len(jobs)} jobs -> {out}")

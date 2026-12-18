@@ -29,6 +29,11 @@ POISON_MODE = "image"  # "image" | "label_flip"
 # imagecorruptions, used by every run before 2026-12-09 (run-key tag _inc).
 CORRUPTION_LIBRARY = "endoscopy"
 LABEL_FLIP_RATIO = 1.0  # fraction of a poisoned client's labels to flip
+# Label flip and the client validation split (2026-12-17): "poisoned" = the flip
+# also reaches the client's validation split (default, every final-set run) |
+# "clean" = the same flip on the training split only, validation labels intact
+# (run-key tag _lfvclean). LABEL_FLIP_RATIO != 1.0 is tagged _lf<ratio>.
+LABEL_FLIP_VAL = "poisoned"
 # Data version: "v1" = released folders (results/), "v2" = specimen-disjoint
 # splits + MyStone patches only + KIDNEY_MULTISITE (results_v2/). The env var
 # FEDAGAIN_DATA_VERSION overrides this. See src/dataset.py.
